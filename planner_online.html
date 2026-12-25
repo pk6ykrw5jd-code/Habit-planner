@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f1">
+<title>پلنر شخصی من</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#263b3b;--muted:#788786;--teal:#4c918b;--mint:#e4f1ed;--line:#e7eae5;--gold:#d8b56d;--danger:#b85b5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+h1{font-size:25px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px}.tag{background:var(--mint);color:#397b74;border-radius:30px;padding:8px 12px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 5px 20px #263b3b08}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.controls select,.controls input,.field{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);font:inherit}
+button{border:0;border-radius:12px;padding:10px 14px;background:var(--teal);color:white;font:inherit;font-size:13px;cursor:pointer}
+button.secondary{background:var(--mint);color:#397b74}button.ghost{background:#f4f5f2;color:var(--ink)}button.delete{background:#fbefef;color:var(--danger)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f7faf8;border-radius:15px;padding:14px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:5px}
+.progress{height:9px;background:#edf0ec;border-radius:20px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;background:var(--teal);border-radius:20px;width:0}
+.section-title{font-weight:700;margin:0 0 12px}.table-wrap{overflow-x:auto;overscroll-behavior-x:contain}
+table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:12px}th,td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:center;white-space:nowrap}th{color:var(--muted);font-weight:600;background:#fbfcfa;position:sticky;top:0}th:first-child,td:first-child{position:sticky;right:0;background:white;z-index:2;text-align:right;min-width:150px}th:first-child{background:#fbfcfa;z-index:3}
+.hname{font-weight:650;font-size:12px;white-space:normal;max-width:170px}.hmeta{font-size:10px;color:var(--muted);margin-top:4px}
+.tick{width:27px;height:27px;border:1px solid #dce6e1;border-radius:8px;background:#fff;color:transparent;padding:0;font-size:15px}
+.tick.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.row-actions{display:flex;gap:5px;margin-top:7px}.row-actions button{padding:4px 7px;font-size:10px}
+input[type=number]{width:70px}.habit-form{display:grid;grid-template-columns:1fr 90px auto;gap:8px}
+.habit-form input{min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit}
+.note{font-size:12px;color:var(--muted);line-height:1.8}.footer{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.wrap{padding:17px 10px 35px}h1{font-size:21px}.card{padding:13px;border-radius:16px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:21px}.habit-form{grid-template-columns:1fr 75px}.habit-form button{grid-column:1/-1}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><h1>پلنر عادت‌های من ✨</h1><div class="sub">قدم‌های کوچیک، تغییرهای بزرگ</div></div><span class="tag">فضای شخصی تو</span></header>
+<section class="card">
+ <div class="controls"><label for="month">ماه:</label><select id="month">
+ <option>فروردین</option><option>اردیبهشت</option><option>خرداد</option><option>تیر</option><option>مرداد</option><option>شهریور</option><option>مهر</option><option>آبان</option><option>آذر</option><option>دی</option><option>بهمن</option><option>اسفند</option>
+ </select><label for="days">تعداد روز:</label><select id="days"><option>31</option><option>30</option><option>29</option><option>28</option></select>
+ <button class="secondary" id="newMonth">شروع ماه جدید</button></div>
+ <p class="note">ماه را انتخاب کن. با «شروع ماه جدید» جدول همان ماه از نو شروع می‌شود؛ اطلاعات ماه قبلی در فایل پشتیبان قابل نگهداری است.</p>
+</section>
+<section class="card">
+ <div class="stats">
+  <div class="stat"><small>درصد انجام</small><strong id="percent">۰٪</strong><div class="progress"><span id="bar"></span></div></div>
+  <div class="stat"><small>تیک‌های ثبت‌شده</small><strong id="done">۰</strong></div>
+  <div class="stat"><small>تعداد عادت‌ها</small><strong id="count">۰</strong></div>
+ </div>
+</section>
+<section class="card">
+ <h3 class="section-title">عادت‌های ماهانه</h3>
+ <div class="table-wrap"><table id="tracker"></table></div>
+ <p class="note">برای ثبت انجام هر عادت، خانه روز موردنظر را لمس کن. جدول در گوشی به‌صورت افقی حرکت می‌کند.</p>
+</section>
+<section class="card">
+ <h3 class="section-title">اضافه کردن عادت جدید</h3>
+ <form class="habit-form" id="addForm"><input id="habitName" placeholder="مثلاً مطالعه، باشگاه، مراقبت پوست..." maxlength="50" required><input id="habitGoal" type="number" min="1" max="31" value="20" aria-label="هدف ماهانه"><button>＋ افزودن عادت</button></form>
+ <p class="note">می‌توانی هر تعداد عادت که دوست داری اضافه کنی. اسم و هدف هر عادت هم قابل ویرایش است.</p>
+</section>
+<section class="card">
+ <h3 class="section-title">ذخیره و پشتیبان</h3>
+ <div class="footer"><button class="secondary" id="export">دانلود پشتیبان اطلاعات</button><button class="ghost" id="importBtn">بازیابی پشتیبان</button><input id="importFile" type="file" accept="application/json" hidden></div>
+ <p class="note">اطلاعات به‌صورت خودکار در همین مرورگر ذخیره می‌شود. برای انتقال به گوشی یا مرورگر دیگر، پشتیبان بگیر و بعد بازیابی کن. پاک کردن داده‌های مرورگر ممکن است اطلاعات ذخیره‌شده را حذف کند.</p>
+</section>
+</div>
+<script>
+const KEY='my_habit_planner_v1';
+const defaults=['بیدار شدن به‌موقع','نوشیدن آب کافی','باشگاه','مطالعه','خواندن کتاب','پیاده‌روی','مراقبت از پوست','خواب منظم'];
+let state;
+function fresh(name='دی',days=31){return {month:name,days,habits:defaults.map((name,i)=>({name,goal:[21,31,12,20,20,20,25,25][i],checks:Array(days).fill(false)}))}}
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.habits))return x}catch(e){}return fresh()}
+state=load();
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function render(){
+ $('month').value=state.month;$('days').value=state.days;
+ let total=state.habits.reduce((s,h)=>s+h.checks.filter(Boolean).length,0),max=state.habits.length*state.days,p=max?Math.round(total/max*100):0;
+ $('percent').textContent=p.toLocaleString('fa-IR')+'٪';$('done').textContent=total.toLocaleString('fa-IR');$('count').textContent=state.habits.length.toLocaleString('fa-IR');$('bar').style.width=p+'%';
+ let t='<thead><tr><th>عادت / هدف</th>'+Array.from({length:state.days},(_,i)=>`<th>${(i+1).toLocaleString('fa-IR')}</th>`).join('')+'<th>انجام</th><th>درصد</th></tr></thead><tbody>';
+ state.habits.forEach((h,i)=>{let n=h.checks.filter(Boolean).length,pc=Math.round(n/state.days*100);
+ t+=`<tr><td><div class="hname">${esc(h.name)}</div><div class="hmeta">${n.toLocaleString('fa-IR')} از هدف ${h.goal.toLocaleString('fa-IR')}</div><div class="row-actions"><button class="ghost" onclick="editHabit(${i})">ویرایش</button><button class="delete" onclick="removeHabit(${i})">حذف</button></div></td>`;
+ h.checks.forEach((v,d)=>t+=`<td><button class="tick ${v?'on':''}" aria-label="روز ${d+1}" aria-pressed="${v}" onclick="toggle(${i},${d})">${v?'✓':''}</button></td>`);
+ t+=`<td>${n.toLocaleString('fa-IR')}</td><td>${pc.toLocaleString('fa-IR')}٪</td></tr>`});
+ $('tracker').innerHTML=t+'</tbody>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.toggle=(i,d)=>{state.habits[i].checks[d]=!state.habits[i].checks[d];save()};
+window.removeHabit=i=>{if(confirm('این عادت حذف شود؟')){state.habits.splice(i,1);save()}};
+window.editHabit=i=>{let h=state.habits[i],n=prompt('نام عادت:',h.name);if(n===null)return;if(!n.trim())return alert('نام عادت خالی نباشد.');let g=prompt('هدف ماهانه (۱ تا '+state.days+'):',h.goal);if(g===null)return;h.name=n.trim();h.goal=Math.max(1,Math.min(state.days,Number(g)||h.goal));save()};
+$('addForm').addEventListener('submit',e=>{e.preventDefault();let n=$('habitName').value.trim();if(!n)return;let goal=Math.max(1,Math.min(state.days,Number($('habitGoal').value)||1));state.habits.push({name:n,goal,checks:Array(state.days).fill(false)});$('habitName').value='';save()});
+$('month').addEventListener('change',()=>{state.month=$('month').value;save()});
+$('newMonth').addEventListener('click',()=>{if(confirm('تیک‌های ماه فعلی پاک و ماه جدید شروع شود؟ ابتدا در صورت نیاز پشتیبان بگیر.')){let old=state.habits.map(h=>({name:h.name,goal:h.goal}));state.days=Number($('days').value);state.habits=old.map(h=>({...h,checks:Array(state.days).fill(false)}));save()}});
+$('days').addEventListener('change',()=>{let n=Number($('days').value);if(confirm('تعداد روزهای جدول تغییر کند؟ تیک‌های روزهای اضافه حذف می‌شوند.')){state.days=n;state.habits.forEach(h=>h.checks=Array.from({length:n},(_,i)=>h.checks[i]||false));save()}else $('days').value=state.days});
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='planner-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.habits)||!x.days)throw Error();state=x;save();alert('اطلاعات بازیابی شد.')}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};
+render();
+</script>
+</body></html>
